@@ -1,0 +1,19 @@
+import {useState} from 'react'
+import './App.css'
+import Balance from "./components/Balance.jsx";
+import Operation from "./components/Operation.jsx";
+
+function App() {
+    const [balance, setBalance] = useState(0)
+    const withdraw = sum => setBalance(prevBalance =>
+        prevBalance >= sum ? prevBalance - sum : prevBalance);
+    const deposit = sum => setBalance(prevBalance => prevBalance + sum);
+    return (
+        <div>
+            <Balance balance={balance}/>
+            <Operation deposit={deposit} withdraw={withdraw}/>
+        </div>
+    )
+}
+
+export default App
