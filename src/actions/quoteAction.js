@@ -4,3 +4,13 @@ export const putQuote = (quote) => ({
     type: PUT_QUOTE,
     payload: quote
 })
+
+export const fetchQuotes = () => {
+    return dispatch => {
+        dispatch(putQuote("Pending..."));
+        fetch("https://api.gameofthronesquotes.xyz/v1/random")
+            .then(res => res.json())
+            .then(data => dispatch(putQuote(data.sentence)))
+            .catch(()=> dispatch(putQuote("Falied to fetch quote")))
+    }
+}
