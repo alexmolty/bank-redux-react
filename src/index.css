@@ -3,7 +3,7 @@
 
 @theme {
     --font-cinzel: 'Cinzel Decorative', serif;
-    --background-image-bank: url('../public/background.jpeg')
+    --background-image-bank: url('/background.jpeg')
 }
 
 @layer base {
